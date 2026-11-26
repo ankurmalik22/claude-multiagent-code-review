@@ -84,7 +84,7 @@ export class CodeReviewOrchestrator {
       options: {
         model: this.model,
         agents: subagents,
-        allowedTools: ['Task'],
+        allowedTools: ['Task', 'mcp__github', 'mcp__eslint'],
         mcpServers: mcpServersConfig as any,
         maxTurns: 20
       }

@@ -1,0 +1,202 @@
+{
+  "pullRequest": {
+    "owner": "anthropic",
+    "repo": "claude-code",
+    "number": 42
+  },
+  "fileReviews": [
+    {
+      "file": "src/main.ts",
+      "codeQuality": {
+        "file": "src/main.ts",
+        "issues": [
+          {
+            "line": 45,
+            "severity": "medium",
+            "category": "maintainability",
+            "description": "Error handling in main function could be more specific",
+            "suggestion": "Use typed error handling instead of generic Error - consider creating custom error classes for different failure modes"
+          },
+          {
+            "line": 78,
+            "severity": "low",
+            "category": "style",
+            "description": "Variable name 'pr' could be more descriptive",
+            "suggestion": "Rename to 'prNumber' or 'pullRequestNumber' for clarity"
+          }
+        ],
+        "overallScore": 82,
+        "summary": "Good overall code quality with minor maintainability improvements needed"
+      },
+      "testCoverage": {
+        "file": "src/main.ts",
+        "hasTests": true,
+        "testFiles": [
+          "tests/main.test.ts"
+        ],
+        "untestedPaths": [
+          {
+            "type": "branch",
+            "location": "Error handling branch when ANTHROPIC_API_KEY is missing",
+            "priority": "high",
+            "reasoning": "Critical authentication path that should be tested for security",
+            "suggestedTest": "Test that process.exit(1) is called when authentication fails"
+          },
+          {
+            "type": "edge-case",
+            "location": "PR number validation for 0 and negative values",
+            "priority": "medium",
+            "reasoning": "Edge cases need testing to prevent invalid input",
+            "suggestedTest": "Add tests for prNumber <= 0 scenarios"
+          }
+        ],
+        "coverageEstimate": 68,
+        "summary": "Reasonable coverage but critical error paths and edge cases need testing"
+      },
+      "refactorings": {
+        "file": "src/main.ts",
+        "suggestions": [
+          {
+            "type": "extract-function",
+            "location": "Authentication validation (lines 12-28)",
+            "impact": "medium",
+            "description": "Extract authentication logic into separate function for reusability",
+            "before": "if (!process.env.ANTHROPIC_API_KEY && !aws_region) { ... }",
+            "after": "const validateAuth = () => { ... }; validateAuth();",
+            "benefits": "Improves testability, enables auth validation reuse in other modules"
+          },
+          {
+            "type": "modernize",
+            "location": "Path handling (line 65)",
+            "impact": "low",
+            "description": "Use ES6 destructuring for path.join arguments",
+            "before": "path.join(process.cwd(), 'reports')",
+            "after": "const { join } = require('path'); const reportsDir = join(process.cwd(), 'reports');",
+            "benefits": "More modern syntax, slightly improved readability"
+          }
+        ],
+        "summary": "2 refactoring opportunities identified to improve maintainability and testability"
+      }
+    },
+    {
+      "file": "src/orchestrator.ts",
+      "codeQuality": {
+        "file": "src/orchestrator.ts",
+        "issues": [
+          {
+            "line": 109,
+            "severity": "high",
+            "category": "maintainability",
+            "description": "buildReportFromResult uses loose typing and opportunistic field extraction",
+            "suggestion": "Add Zod schema validation using ReviewReportSchema.safeParse() to ensure type safety"
+          }
+        ],
+        "overallScore": 85,
+        "summary": "Well-structured orchestrator with good separation of concerns, minor type safety improvements needed"
+      },
+      "testCoverage": {
+        "file": "src/orchestrator.ts",
+        "hasTests": true,
+        "testFiles": [
+          "tests/orchestrator.test.ts"
+        ],
+        "untestedPaths": [
+          {
+            "type": "branch",
+            "location": "createDefaultReport fallback path",
+            "priority": "high",
+            "reasoning": "Error fallback should be tested to ensure users get valid output",
+            "suggestedTest": "Test that createDefaultReport returns valid ReviewReport schema"
+          },
+          {
+            "type": "function",
+            "location": "buildReportFromResult result aggregation",
+            "priority": "high",
+            "reasoning": "Core aggregation logic needs comprehensive testing",
+            "suggestedTest": "Test various result object formats and schema validation"
+          }
+        ],
+        "coverageEstimate": 55,
+        "summary": "Main orchestration logic lacks comprehensive test coverage, especially error paths"
+      },
+      "refactorings": {
+        "file": "src/orchestrator.ts",
+        "suggestions": [
+          {
+            "type": "extract-function",
+            "location": "Result parsing and aggregation (lines 109-145)",
+            "impact": "high",
+            "description": "Extract complex result building logic into separate utility module",
+            "before": "private buildReportFromResult(result: any, ...): ReviewReport { ... }",
+            "after": "export const aggregateAnalysis = (result: any): ReviewReport => { ... }",
+            "benefits": "Improves testability, enables reuse, cleaner class structure"
+          },
+          {
+            "type": "pattern-improvement",
+            "location": "MCP server handling (line 88)",
+            "impact": "medium",
+            "description": "Consider wrapping query call with retry and timeout utilities",
+            "before": "for await (const message of query({ ... }))",
+            "after": "const executeWithReliability = () => withRetry(withTimeout(query(...)))",
+            "benefits": "Better reliability, automatic recovery from transient failures"
+          }
+        ],
+        "summary": "2 significant refactoring opportunities for improved testability and reliability"
+      }
+    }
+  ],
+  "summary": {
+    "totalFiles": 2,
+    "overallScore": 83,
+    "criticalIssues": 1,
+    "highPriorityTests": 4,
+    "refactoringOpportunities": 4
+  },
+  "recommendations": [
+    {
+      "priority": "critical",
+      "category": "type-safety",
+      "description": "Add Zod schema validation to buildReportFromResult to ensure type-safe report generation",
+      "files": [
+        "src/orchestrator.ts"
+      ]
+    },
+    {
+      "priority": "high",
+      "category": "testing",
+      "description": "Increase test coverage for error handling paths and fallback mechanisms in orchestrator",
+      "files": [
+        "src/orchestrator.ts",
+        "tests/orchestrator.test.ts"
+      ]
+    },
+    {
+      "priority": "high",
+      "category": "testing",
+      "description": "Add authentication validation tests for security-critical paths",
+      "files": [
+        "src/main.ts",
+        "tests/main.test.ts"
+      ]
+    },
+    {
+      "priority": "medium",
+      "category": "maintainability",
+      "description": "Extract authentication and report building logic into utility modules",
+      "files": [
+        "src/main.ts",
+        "src/orchestrator.ts"
+      ]
+    }
+  ],
+  "metadata": {
+    "analyzedAt": "2026-11-26T10:30:00Z",
+    "duration": 15420,
+    "agentVersions": {
+      "codeQuality": "1.0.0",
+      "testCoverage": "1.0.0",
+      "refactoring": "1.0.0",
+      "orchestrator": "1.0.0"
+    }
+  }
+}
