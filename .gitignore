@@ -1,7 +1,6 @@
 node_modules/
 dist/
 .env
-*.log
 logs/
 .DS_Store
 .vscode/
@@ -9,4 +8,3 @@ logs/
 coverage/
 *.tsbuildinfo
 .temp/
-reports/
