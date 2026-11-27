@@ -1,38 +1,39 @@
+npm warn Unknown user config "prefer-ipv6". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
 > claude-multiagent-code-review-starter@1.0.0 dev
 > tsx src/main.ts udacity cd14715-simple-todo-app 3
 
-2026-11-26 15:23:33 [[32minfo[39m]: 🔐 Using Anthropic API authentication
-2026-11-26 15:23:33 [[32minfo[39m]: 📊 Starting code review for udacity/cd14715-simple-todo-app#3
-2026-11-26 15:23:33 [[32minfo[39m]: 🤖 Using model: claude-haiku-4-5-20251001
-2026-11-26 15:23:33 [[32minfo[39m]: Starting code review
+2026-11-27 22:29:01 [[32minfo[39m]: 🔐 Using Anthropic API authentication
+2026-11-27 22:29:01 [[32minfo[39m]: 📊 Starting code review for udacity/cd14715-simple-todo-app#3
+2026-11-27 22:29:01 [[32minfo[39m]: 🤖 Using model: claude-sonnet-4-5-20250929
+2026-11-27 22:29:01 [[32minfo[39m]: Starting code review
 {
   "service": "code-review-system",
   "owner": "udacity",
   "repo": "cd14715-simple-todo-app",
   "prNumber": 3
 }
-2026-11-26 15:27:35 [[32minfo[39m]: Code review completed
+2026-11-27 22:35:13 [[32minfo[39m]: Code review completed
 {
   "service": "code-review-system",
   "owner": "udacity",
   "repo": "cd14715-simple-todo-app",
   "prNumber": 3,
-  "score": 0,
-  "duration": 242528,
+  "score": 42,
+  "duration": 371430,
   "status": "success"
 }
-2026-11-26 15:27:35 [[32minfo[39m]: ✅ Code review completed successfully
-2026-11-26 15:27:35 [[32minfo[39m]: 💾 Markdown report saved: /tmp/claude-multiagent-code-review/reports/udacity_cd14715-simple-todo-app_3.md
-2026-11-26 15:27:35 [[32minfo[39m]: 💾 HTML report saved: /tmp/claude-multiagent-code-review/reports/udacity_cd14715-simple-todo-app_3.html
-2026-11-26 15:27:35 [[32minfo[39m]: 💾 JSON report saved: /tmp/claude-multiagent-code-review/reports/udacity_cd14715-simple-todo-app_3.json
+2026-11-27 22:35:13 [[32minfo[39m]: ✅ Code review completed successfully
+2026-11-27 22:35:13 [[32minfo[39m]: 💾 Markdown report saved: /home/sterling/learnings/claude-multiagent-code-review/reports/udacity_cd14715-simple-todo-app_3.md
+2026-11-27 22:35:13 [[32minfo[39m]: 💾 HTML report saved: /home/sterling/learnings/claude-multiagent-code-review/reports/udacity_cd14715-simple-todo-app_3.html
+2026-11-27 22:35:13 [[32minfo[39m]: 💾 JSON report saved: /home/sterling/learnings/claude-multiagent-code-review/reports/udacity_cd14715-simple-todo-app_3.json
 
 📋 Review Summary:
-   Overall Score: 0/100
-   Total Files Reviewed: 0
-   Critical Issues: 0
-   High Priority Tests: 0
-   Refactoring Opportunities: 0
-   Duration: 1795706855682ms
+   Overall Score: 42/100
+   Total Files Reviewed: 1
+   Critical Issues: 4
+   High Priority Tests: 10
+   Refactoring Opportunities: 8
+   Duration: 371430ms
 
 ✨ Reports generated successfully!
